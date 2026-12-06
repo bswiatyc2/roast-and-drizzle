@@ -40,9 +40,9 @@ Order Table:
         VARCHAR(10) - must have - holds: "placed" → "in_progress" → "shipped" → "arrived"
     6. order_fulfillment - 
         VARCHAR(50) eather shipped or pickup
-    6. order_shipping_cost - 
+    7. order_shipping_cost - 
         numeric(10, 2) must be present
-    7. order_stripe_id - 
+    8. order_stripe_id - 
         VARCHAR(50) - must be present 
 
 Product table:

@@ -1,5 +1,6 @@
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -8,7 +9,7 @@ app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///coffee.db"
 db = SQLAlchemy(app)
 
 class Customer(db.Model):
-    __tablename__ = "customers"
+    __tablename__ = "Customers"
 
     cus_id = db.Column(db.Integer, primary_key=True)
     cus_first_name = db.Column(db.String(30), nullable=False)
@@ -23,3 +24,16 @@ class Customer(db.Model):
 
     def __repr__(self):                                      
         return f"<Customers {self.cus_first_name} {self.cus_last_name}>"
+
+class Prod_order(db.Model):
+    __tablename__ = "Order"
+
+    order_id = db.Column(db.Integer, primary_key=True)
+    order_cus = db.Column(db.Integer, db.ForeignKey("Customers.cus_id"), nullable=False)
+    order_paid = db.Column(db.Numeric(10,2), nullable=False)
+    order_date = db.Column(db.Date(), default=datetime.now, nullable=False)
+    
+
+    def __repr__(self):                                      
+        return f"<Order by {self.order_cus}>"
+
