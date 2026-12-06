@@ -22,6 +22,8 @@ class Customer(db.Model):
     cus_email = db.Column(db.String(75), unique=True, nullable=False)
     cus_phone_num = db.Column(db.String(20), nullable=True)
 
+    order = db.relationship("orders", back_populates="customer")
+
     def __repr__(self):                                      
         return f"<Customers {self.cus_first_name} {self.cus_last_name}>"
 
@@ -36,6 +38,9 @@ class Order(db.Model):
     order_fulfillment = db.Column(db.String(50), default="pickup", nullable=False)
     order_shipping_cost = db.Column(db.Numeric(10,2), default=0,  nullable=False)
     order_stripe_id = db.Column(db.String(255), unique=True, nullable=True)
+
+    customer = db.relationship("Customer", back_populates="orders")
+    Order_item = db.relationship("OrderItem", back_populates="orders")
 
     def calculate_total(self):
         # TODO: sum of items (qty × unit_price) + shipping
@@ -57,7 +62,8 @@ class Product(db.Model):
                                                                                       # make sure compatible with how built
     prod_active = db.Column(db.Boolean, nullable=False, default=False)
 
-
+    Order_item = db.relationship("OrderItem", back_populates="products")
+    
     def __repr__(self):                                      
         return f"<{self.prod_label}: {self.prod_quantity} in stock>"
 
@@ -68,6 +74,10 @@ class OrderItem(db.Model):
     oi_prod_id = db.Column(db.Integer, db.ForeignKey("Product.prod_id"), primary_key=True)
     oi_quantity =  db.Column(db.Integer, nullable=False, default=1)
     oi_unit_price = db.Column(db.Numeric(10,2), nullable=False)
+
+    orders = db.relationship("Order", back_populates="Order_item")
+    products = db.relationship("Product", back_populates="Order_item")
+    
 
     def __repr__(self):
         return f"<Ordered {self.oi_quantity} {self.oi_prod_id}>"
