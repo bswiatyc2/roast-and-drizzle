@@ -56,6 +56,8 @@ Product table:
         INT - shows wether or not have - goes down by each order in order_item
     5. prod_price - 
         Numeric(10, 2) - must be present
+    6. prod_image_url- 
+        nullable false String(500) default = text"coming soon"
 
 Order_item table:
     1. oi_order_id - 
