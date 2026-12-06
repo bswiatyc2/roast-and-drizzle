@@ -6,7 +6,7 @@ For the DB wree going to need:
 
 
 Costomer table:
-    1. cus_Id - 
+    1. cus_id - 
         INT - the costomers id will serve as the PK must be unique
     2. cus_first_name 
         VARCHAR(20) - must have
@@ -17,15 +17,15 @@ Costomer table:
     5. cus_city - 
         VAR_CHAR(30) must have
     6. cus_state- 
-        VARCHAR(50) if within us must have
+        VARCHAR(50) must have
     7. cus_country-
-         VARCHAR(50)  must have
+         VARCHAR(100)  must have, default = USA
     8. cus_zip - 
         VARCHAR(10) must have
     9. cus_email - 
-        CHARECTER - must have, unique
+        VARCHAR(75) - must have, unique
     10. cus_phone_num
-        CHAR optional
+        VARCHAR(10) optional
 
 Order Table:
     1. order_id - 
@@ -36,6 +36,14 @@ Order Table:
         Numeric(10, 2) - recorded in real time not as compilation from product plus quanitity from her can double check thogh throgh price history and quanitity
     4. order_date - 
         DATE - must have
+    5. order_status - 
+        VARCHAR(10) - must have - holds: "placed" → "in_progress" → "shipped" → "arrived"
+    6. order_fulfillment - 
+        VARCHAR(50) eather shipped or pickup
+    6. order_shipping_cost - 
+        numeric(10, 2) must be present
+    7. order_stripe_id - 
+        VARCHAR(50) - must be present 
 
 Product table:
     1. prod_id - 
