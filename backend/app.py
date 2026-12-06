@@ -60,4 +60,14 @@ class Product(db.Model):
 
     def __repr__(self):                                      
         return f"<{self.prod_label}: {self.prod_quantity} in stock>"
-    
+
+class OrderItem(db.Model):
+    __tablename__ = "Order_item"
+
+    oi_order_id = db.Column(db.Integer, db.ForeignKey("Prod_order.order_id"), primary_key=True)
+    oi_prod_id = db.Column(db.Integer, db.ForeignKey("Product.prod_id"), primary_key=True)
+    oi_quantity =  db.Column(db.Integer, nullable=False, default=1)
+    oi_unit_price = db.Column(db.Numeric(10,2), nullable=False)
+
+    def __repr__(self):
+        return f"<Ordered {self.oi_quantity} {self.oi_prod_id}>"
