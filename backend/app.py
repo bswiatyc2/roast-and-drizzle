@@ -35,7 +35,7 @@ class Order(db.Model):
     order_status = db.Column(db.String(20), default="placed",nullable=False)
     order_fulfillment = db.Column(db.String(50), default="pickup", nullable=False)
     order_shipping_cost = db.Column(db.Numeric(10,2), default=0,  nullable=False)
-    order_stripe_id = db.Column(db.String(50), unique=True, nullable=True)
+    order_stripe_id = db.Column(db.String(255), unique=True, nullable=True)
 
     def calculate_total(self):
         # TODO: sum of items (qty × unit_price) + shipping
@@ -45,3 +45,19 @@ class Order(db.Model):
     def __repr__(self):                                      
         return f"<Order by {self.order_cus} progress: {self.order_status}>"
 
+class Product(db.Model):
+    __tablename__ = "Product"
+
+    prod_id = db.Column(db.Integer, primary_key=True)
+    prod_label = db.Column(db.String(100), unique=True, nullable=False)
+    prod_descript = db.Column(db.String(250), nullable=False)
+    prod_quantity = db.Column(db.Integer, nullable=False, default=0)
+    prod_price = db.Column(db.Numeric(10,2), nullable=False)
+    prod_image_url = db.Column(db.String(500), nullable=False, default="coming soon") # replae with default image or text 
+                                                                                      # make sure compatible with how built
+    prod_active = db.Column(db.Boolean, nullable=False, default=False)
+
+
+    def __repr__(self):                                      
+        return f"<{self.prod_label}: {self.prod_quantity} in stock>"
+    
