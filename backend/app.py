@@ -81,3 +81,9 @@ class OrderItem(db.Model):
 
     def __repr__(self):
         return f"<Ordered {self.oi_quantity} {self.oi_prod_id}>"
+
+
+if __name__ == "__main__":
+    with app.app_context():
+        db.create_all() # Look at every class that inherits from db.Model and build a table for each one.
+        print("tables created")
