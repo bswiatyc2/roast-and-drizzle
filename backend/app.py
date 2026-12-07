@@ -22,8 +22,8 @@ class Customer(db.Model):
     cus_email = db.Column(db.String(75), unique=True, nullable=False)
     cus_phone_num = db.Column(db.String(20), nullable=True)
 
-    order = db.relationship("orders", back_populates="customer")
-
+    orders = db.relationship("Order", back_populates="customer")
+    
     def __repr__(self):                                      
         return f"<Customers {self.cus_first_name} {self.cus_last_name}>"
 
@@ -63,7 +63,7 @@ class Product(db.Model):
     prod_active = db.Column(db.Boolean, nullable=False, default=False)
 
     Order_item = db.relationship("OrderItem", back_populates="products")
-    
+
     def __repr__(self):                                      
         return f"<{self.prod_label}: {self.prod_quantity} in stock>"
 
