@@ -1,12 +1,14 @@
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
+from flask_migrate import Migrate
 
 app = Flask(__name__)
 
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///coffee.db" 
 
 db = SQLAlchemy(app)
+migrate = Migrate(app, db)
 
 class Customer(db.Model):
     __tablename__ = "Customers"
@@ -82,8 +84,3 @@ class OrderItem(db.Model):
     def __repr__(self):
         return f"<Ordered {self.oi_quantity} {self.oi_prod_id}>"
 
-
-if __name__ == "__main__":
-    with app.app_context():
-        db.create_all() # Look at every class that inherits from db.Model and build a table for each one.
-        print("tables created")
